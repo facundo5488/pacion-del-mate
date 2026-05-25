@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasión del Mate</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d5a27;
+    --verde-claro: #4a8c40;
+    --crema: #f5efe0;
+    --crema-oscura: #e8dcc8;
+    --marron: #6b4423;
+    --marron-claro: #c4894f;
+    --blanco: #fdfaf4;
+    --texto: #1a1208;
+    --texto-suave: #5a4a2f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--verde);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(74,140,64,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(45,90,39,0.6) 0%, transparent 50%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #c8e8c4;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    color: var(--marron-claro);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--marron-claro);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ENVIO BANNER */
+  .envio-banner {
+    background: var(--crema-oscura);
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--marron-claro);
+  }
+
+  .envio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto);
+  }
+
+  .envio-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--verde-claro);
+    flex-shrink: 0;
+  }
+
+  .envio-price {
+    font-weight: 700;
+    color: var(--marron);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 4rem 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--verde);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 15px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* GRID PRODUCTOS */
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .producto-card {
+    background: var(--crema);
+    border: 1px solid var(--crema-oscura);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .producto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(45,90,39,0.15);
+  }
+
+  .prod-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+  }
+
+  .prod-emoji {
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  .prod-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-suave { background: #d4edda; color: #1a5c2a; }
+  .tag-intenso { background: #f5d0a9; color: #7a3b10; }
+  .tag-amargo { background: #d6c4e8; color: #4a2070; }
+
+  .prod-nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 0.3rem;
+  }
+
+  .prod-desc {
+    font-size: 13px;
+    color: var(--texto-suave);
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+  }
+
+  .prod-precios {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .precio-pill {
+    background: var(--verde);
+    color: #fff;
+    border-radius: 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .precio-pill span {
+    font-size: 11px;
+    opacity: 0.75;
+    display: block;
+  }
+
+  .precio-pill.agotado {
+    background: #ccc;
+    color: #666;
+  }
+
+  .btn-wsp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-wsp:hover { background: #1da851; transform: scale(0.99); }
+
+  .btn-wsp svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+  /* ENVIOS DETALLE */
+  .envios-section {
+    background: var(--verde);
+    padding: 4rem 1.5rem;
+  }
+
+  .envios-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .envios-inner .section-title { color: #fff; }
+  .envios-inner .section-sub { color: rgba(255,255,255,0.65); }
+
+  .zonas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .zona-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .zona-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--marron-claro);
+  }
+
+  .zona-precio {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .zona-ciudades {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* CONTACTO */
+  .contacto-section {
+    background: var(--crema);
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .contacto-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contacto-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .btn-contacto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+
+  .btn-contacto:hover { background: #1da851; }
+  .btn-contacto svg { width: 20px; height: 20px; fill: #fff; }
+
+  .btn-contacto.secondary {
+    background: var(--verde);
+  }
+  .btn-contacto.secondary:hover { background: var(--verde-claro); }
+
+  /* FOOTER */
+  footer {
+    background: var(--texto);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px) {
+    .hero-stats { gap: 1.2rem; }
+    .envio-banner { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🧉 Envíos a tu zona</div>
+  <h1>Pasión<br><span>del Mate</span></h1>
+  <p class="hero-sub">Las mejores yerbas, directo a tu puerta</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">1</span>
+      <span class="stat-label">La mejor y más exclusiva</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">500g</span>
+      <span class="stat-label">desde</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">🚚</span>
+      <span class="stat-label">Envío rápido</span>
+    </div>
+  </div>
+</section>
+
+<!-- ENVIO BANNER -->
+<div class="envio-banner">
+  <div class="envio-item">
+    <div class="envio-dot"></div>
+    Zona cercana <span class="envio-price">&nbsp;$2.500</span>
+  </div>
+  <div class="envio-item">
+    <div class="envio-dot"></div>
+    Hasta 25 km <span class="envio-price">&nbsp;$5.000</span>
+  </div>
+  <div class="envio-item">
+    <div class="envio-dot"></div>
+    Hasta 55 km <span class="envio-price">&nbsp;$12.000</span>
+  </div>
+  <div class="envio-item">
+    <div class="envio-dot" style="background:#c4894f"></div>
+    Pedí por WhatsApp 📲
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<div class="section">
+  <h2 class="section-title">Nuestras Yerbas</h2>
+  <p class="section-sub">Seleccionamos las mejores marcas para que tu mate sea siempre especial</p>
+  <div class="productos-grid">
+
+    <!-- 8. Loma Verde -->
+    <div class="producto-card">
+      <div class="prod-header">
+        <div class="prod-emoji">🍃</div>
+        <span class="prod-tag tag-suave">Suave</span>
+      </div>
+      <div class="prod-nombre">Loma Verde</div>
+      <div class="prod-desc">Suave y equilibrada. Perfecta para compartir en ronda, no cansa y rinde bien.</div>
+      <div class="prod-precios">
+        <div class="precio-pill">$4.000 <span>500g</span></div>
+        <div class="precio-pill agotado">Sin stock <span>1 kg</span></div>
+      </div>
+      <a class="btn-wsp" href="https://wa.me/543468505619?text=Hola!%20Quiero%20pedir%20Yerba%20Loma%20Verde%20de%20Pasión%20del%20Mate%20🧉" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.523 5.854L.057 23.571a.5.5 0 0 0 .612.612l5.717-1.466A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.523-5.188-1.435l-.372-.222-3.853.988.988-3.853-.222-.372A9.935 9.935 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ENVIOS -->
+<section class="envios-section">
+  <div class="envios-inner">
+    <h2 class="section-title">Zonas de Envío</h2>
+    <p class="section-sub">Córdoba y Santa Fe · Pedido por WhatsApp</p>
+    <div class="zonas-grid">
+      <div class="zona-card">
+        <div class="zona-titulo">Zona Cercana</div>
+        <div class="zona-precio">$2.500</div>
+        <div class="zona-ciudades">Guatimozín · Caferata · Chañar Ladeado · Magiollo</div>
+      </div>
+      <div class="zona-card">
+        <div class="zona-titulo">Hasta 25 km</div>
+        <div class="zona-precio">$5.000</div>
+        <div class="zona-ciudades">Cavanagh · Arias · Canals · Alejo Ledesma · Isla Verde</div>
+      </div>
+      <div class="zona-card">
+        <div class="zona-titulo">Hasta 55 km</div>
+        <div class="zona-precio">$12.000</div>
+        <div class="zona-ciudades">Corral de Bustos · Venado Tuerto</div>
+      </div>
+    </div>
+    <p style="color: rgba(255,255,255,0.5); font-size: 13px;">¿No encontrás tu zona? Escribinos y coordinamos.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto-section">
+  <div class="contacto-inner">
+    <h2 class="section-title">¿Listo para pedir?</h2>
+    <p style="color: var(--texto-suave); margin-top: 0.5rem; font-size: 15px; font-weight: 300;">Escribinos por WhatsApp, coordinamos el pedido y el envío. Fácil y rápido.</p>
+    <div class="contacto-btns">
+      <a class="btn-contacto secondary" href="https://wa.me/543468505619?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20yerba%20🧉" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.523 5.854L.057 23.571a.5.5 0 0 0 .612.612l5.717-1.466A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.667-.523-5.188-1.435l-.372-.222-3.853.988.988-3.853-.222-.372A9.935 9.935 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Escribir a Facu
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Pasión del Mate · Provincia de Córdoba y Santa Fe 🧉</p>
+</footer>
+
+</body>
+</html>
